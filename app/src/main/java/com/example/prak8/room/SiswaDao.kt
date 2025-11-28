@@ -9,6 +9,10 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 
 interface SiswaDao {
+    @Query("SELECT * FROM tblSiswa ORDER BY nama ASC ")
+    fun getALLSiswa(): Flow<List<Siswa>>
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertSiswa(siswa: Siswa)
 
 }
