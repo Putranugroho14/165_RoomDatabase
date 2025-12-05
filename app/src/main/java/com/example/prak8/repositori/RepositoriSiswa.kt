@@ -19,5 +19,8 @@ class OfflineRepositoriSiswa(
 ) : RepositoriSiswa {
     override fun getAllSiswaStream(): Flow<List<Siswa>> = siswaDao.getALLSiswa()
     override suspend fun insertSiswa(siswa: Siswa) = siswaDao.insertSiswa(siswa)
+
+    override fun getSiswaStream(id: Int): Flow<Siswa?> = siswaDao.getSiswa(id)
+
 }
 
